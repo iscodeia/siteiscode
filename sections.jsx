@@ -56,6 +56,7 @@ function TopNav() {
     { label: 'portfólio', href: '#portfolio' },
     { label: 'método', href: '#metodo' },
     { label: 'sobre', href: '#sobre' },
+    { label: 'seo · geo · aeo', href: '#seo-geo-aeo' },
     { label: 'insights', href: '#insights' },
   ];
   return (
