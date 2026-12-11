@@ -49,7 +49,8 @@ function App() {
       <Portfolio />
       <Method />
       <About />
-     
+      <SeoGeoAeo />
+      <Insights />
       <Faq />
       <CtaBlock />
       <Footer />
