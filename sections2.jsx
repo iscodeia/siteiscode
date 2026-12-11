@@ -391,6 +391,107 @@ function PostCover({ idx }) {
 }
 
 // ════════════════════════════════════════════════════════════════════
+// SEO · GEO · AEO
+// Colar no sections2.jsx antes do bloco FAQ.
+// Depois adicionar SeoGeoAeo no Object.assign(window, { ... }) final.
+// ════════════════════════════════════════════════════════════════════
+const SEARCH_AI = [
+  {
+    tag: 'seo',
+    title: 'base técnica para aparecer no google.',
+    desc: 'site rápido, páginas claras e estrutura que o buscador consegue ler — sem depender de truque ou promessa vazia.',
+    bullets: ['títulos, descrições e headings', 'performance e experiência mobile', 'indexação, sitemap e links internos'],
+  },
+  {
+    tag: 'geo',
+    title: 'conteúdo pronto para assistentes de ia.',
+    desc: 'informações organizadas para a ia entender o que você vende, para quem vende e por que confiar na sua empresa.',
+    bullets: ['serviços, produtos e diferenciais claros', 'dados estruturados e informações consistentes', 'monitoramento de perguntas e respostas'],
+  },
+  {
+    tag: 'aeo',
+    title: 'respostas diretas para dúvidas de compra.',
+    desc: 'páginas e faqs que respondem preço, prazo, processo e comparação de forma simples, direta e fácil de citar.',
+    bullets: ['faq baseado em dúvidas reais', 'guias de escolha e comparativos', 'conteúdo fácil de resumir e recomendar'],
+  },
+];
+
+function SeoGeoAeo() {
+  return (
+    <section id="seo-geo-aeo" className="section divider-top">
+      <div className="shell">
+        <div style={{
+          display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
+          gap: 32, marginBottom: 56, flexWrap: 'wrap',
+        }}>
+          <div style={{ maxWidth: 720 }}>
+            <Eyebrow style={{ marginBottom: 20 }}>seo · geo · aeo</Eyebrow>
+            <h2 style={{ marginBottom: 16 }}>
+              encontrado no google.<br/>
+              <span style={{ fontWeight: 300, fontStyle: 'italic', color: 'var(--color-fg-secondary)' }}>recomendado nas buscas com ia.</span>
+            </h2>
+          </div>
+          <div style={{ maxWidth: 360 }}>
+            <p>hoje o cliente pesquisa, compara e pergunta antes de chamar. a is.code organiza seu site ou e-commerce para ser encontrado, entendido e escolhido.</p>
+          </div>
+        </div>
+
+        <div style={{
+          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24,
+        }} className="seo-geo-aeo-grid">
+          {SEARCH_AI.map((item) => (
+            <article key={item.tag} style={{
+              border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)',
+              background: 'var(--color-white)', padding: 'clamp(24px, 3vw, 36px)',
+              display: 'flex', flexDirection: 'column', minHeight: 340,
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28 }}>
+                <span style={{
+                  width: 38, height: 38, borderRadius: 'var(--radius-full)',
+                  border: '1px solid var(--color-border-strong)',
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  color: 'var(--color-fg-primary)',
+                }}>{Icon.target(18)}</span>
+                <Pill variant="mono">{item.tag}</Pill>
+              </div>
+
+              <h3 style={{ marginBottom: 14, textWrap: 'balance' }}>{item.title}</h3>
+              <p style={{ marginBottom: 24 }}>{item.desc}</p>
+
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, marginTop: 'auto' }}>
+                {item.bullets.map((bullet) => (
+                  <li key={bullet} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5 }}>
+                    <span style={{ color: 'var(--accent)' }}>{Icon.check(14)}</span>
+                    <span style={{ color: 'var(--color-fg-primary)' }}>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <div style={{
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          gap: 24, flexWrap: 'wrap', marginTop: 32,
+          paddingTop: 24, borderTop: '1px solid var(--color-border)',
+        }}>
+          <p style={{ maxWidth: 680, fontSize: 13.5 }}>
+            seo, geo e aeo aumentam clareza, consistência e chance de descoberta. nenhum trabalho sério promete posição garantida no google ou recomendação garantida em assistentes de ia.
+          </p>
+          <Button variant="primary" size="lg" href="https://wa.me/5515996823970?text=is.code"
+            icon={Icon.whatsapp(14)}>pedir auditoria</Button>
+        </div>
+      </div>
+      <style>{`
+        @media (max-width: 920px) {
+          .seo-geo-aeo-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════
 // FAQ
 // ════════════════════════════════════════════════════════════════════
 const FAQ = [
@@ -562,6 +663,7 @@ function Footer() {
             { l: 'serviços', h: '#servicos' },
             { l: 'método', h: '#metodo' },
             { l: 'sobre', h: '#sobre' },
+            { l: 'seo · geo · aeo', h: '#seo-geo-aeo' },
             { l: 'insights', h: '#insights' },
           ]} />
           <FooterCol title="serviços" items={[
@@ -570,6 +672,7 @@ function Footer() {
             { l: 'e-commerce', h: '#servicos' },
             { l: 'ia para vendas', h: '#servicos' },
             { l: 'automações', h: '#servicos' },
+            { l: 'seo · geo · aeo', h: '#seo-geo-aeo' },
           ]} />
           <FooterCol title="contato" items={[
             { l: 'whatsapp', h: 'https://wa.me/5515996823970?text=is.code' },
@@ -592,7 +695,7 @@ function Footer() {
               style={{ width: 34, height: 34, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.18)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
               {Icon.instagram(14)}
             </a>
-            <a href="https://www.facebook.com/profile.php?id=61565781597618" target="_blank" rel="noopener" aria-label="facebook"
+            <a href="https://www.facebook.com/profile.php?id=61565781597618" target="_blank" rel="noopener" aria-label="Facebook"
               style={{ width: 34, height: 34, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.18)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
               {Icon.facebook(14)}
             </a>
@@ -661,4 +764,4 @@ function FloatingWhatsApp() {
   );
 }
 
-Object.assign(window, { Method, About, Insights, Faq, CtaBlock, Footer, FloatingWhatsApp });
+Object.assign(window, { Method, About, SeoGeoAeo, Insights, Faq, CtaBlock, Footer, FloatingWhatsApp });
