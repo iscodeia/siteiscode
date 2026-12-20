@@ -66,11 +66,25 @@
           transition: 'opacity 400ms ease, transform 400ms ease',
         }
       },
-        React.createElement('img', {
-          src: 'assets/logo-white.webp',
-          alt: 'is.code',
-          style: { height: 32, width: 'auto' }
-        })
+        React.createElement('span', {
+          role: 'img',
+          'aria-label': 'is.code',
+          style: {
+            display: 'inline-flex',
+            alignItems: 'baseline',
+            fontSize: 32,
+            lineHeight: 1,
+            fontWeight: 900,
+            letterSpacing: '-0.075em',
+            color: '#FFFFFF'
+          }
+        },
+          React.createElement('span', null, 'is'),
+          React.createElement('span', {
+            style: { color: 'var(--accent, #FFFFFF)', margin: '0 0.02em' }
+          }, '.'),
+          React.createElement('span', null, 'code')
+        )
       ),
 
       // Progress bar track
@@ -91,7 +105,7 @@
             top: 0,
             height: '100%',
             width: progress + '%',
-            background: '#FFFFFF',
+            background: 'var(--accent, #FFFFFF)',
             transition: 'width 80ms linear',
           }
         })

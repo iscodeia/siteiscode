@@ -192,7 +192,9 @@ body {
   overflow-x: hidden;
 }
 
-::selection { background: var(--color-black); color: var(--color-white); }
+::selection { background: var(--accent); color: var(--accent-fg); }
+
+.brand-logo { user-select: none; white-space: nowrap; }
 
 * { scrollbar-width: thin; scrollbar-color: #CFCFCD transparent; }
 

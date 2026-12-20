@@ -21,6 +21,7 @@ function applyAccent(hex) {
   // light vs dark: use luminance to pick a readable foreground
   const lum = r * 299 + g * 587 + b * 114;
   root.style.setProperty('--accent-fg', lum > 148000 ? '#0A0A0A' : '#FFFFFF');
+  root.style.setProperty('--logo-accent', hex);
 }
 
 function App() {

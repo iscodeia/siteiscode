@@ -46,6 +46,7 @@ function ThemeToggle() {
 function TopNav() {
   const [scrolled, setScrolled] = useStateS(false);
   const [mobileOpen, setMobileOpen] = useStateS(false);
+  const [language, setLanguage] = useStateS(window.iscodeI18n?.lang || 'pt');
   useEffectS(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -60,6 +61,11 @@ function TopNav() {
     { label: 'seo · geo · aeo', href: '#seo-geo-aeo' },
     { label: 'insights', href: '#insights' },
   ];
+  const changeLanguage = () => {
+    const next = language === 'pt' ? 'en' : 'pt';
+    setLanguage(next);
+    window.iscodeI18n?.setLanguage(next);
+  };
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 90,
@@ -90,6 +96,16 @@ function TopNav() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }} className="nav-desktop">
           <ThemeToggle />
+          <button
+            onClick={changeLanguage}
+            aria-label={language === 'pt' ? 'Switch to English' : 'Mudar para português'}
+            title={language === 'pt' ? 'English' : 'Português'}
+            style={{
+              height: 36, minWidth: 42, padding: '0 10px', borderRadius: 'var(--radius-full)',
+              border: '1px solid var(--color-border)', background: 'var(--color-bg-secondary)',
+              fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--color-fg-primary)',
+            }}
+          >{language === 'pt' ? 'EN' : 'PT'}</button>
           <Button variant="ghost" size="sm" href="#contato">contato</Button>
           <Button variant="primary" size="sm" href="https://wa.me/5515996823970?text=is.code"
             iconRight={Icon.arrowUpRight(14)}>agendar conversa</Button>
@@ -115,6 +131,16 @@ function TopNav() {
               fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em',
             }}>{l.label}</a>
           ))}
+          <button
+            onClick={changeLanguage}
+            aria-label={language === 'pt' ? 'Switch to English' : 'Mudar para português'}
+            style={{
+              alignSelf: 'flex-start', height: 36, padding: '0 14px',
+              borderRadius: 'var(--radius-full)', border: '1px solid var(--color-border)',
+              background: 'var(--color-bg-secondary)', fontFamily: 'var(--font-mono)',
+              fontSize: 11, color: 'var(--color-fg-primary)',
+            }}
+          >{language === 'pt' ? 'EN · english' : 'PT · português'}</button>
           <Button variant="primary" size="lg" href="https://wa.me/5515996823970?text=is.code"
             iconRight={Icon.arrowUpRight(14)} style={{ alignSelf: 'flex-start', marginTop: 8 }}>
             agendar conversa

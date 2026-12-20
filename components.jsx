@@ -130,8 +130,21 @@ function Eyebrow({ children, dark = false, style = {} }) {
 
 // ── LOGO ─────────────────────────────────────────────
 function Logo({ dark = true, size = 26 }) {
-  const src = dark ? 'assets/logo-dark.webp' : 'assets/logo-white.webp';
-  return <img src={src} alt="is.code" style={{ height: size, width: 'auto' }} />;
+  return (
+    <span className="brand-logo" role="img" aria-label="is.code" style={{
+      display: 'inline-flex',
+      alignItems: 'baseline',
+      height: size,
+      fontFamily: 'var(--font-sans)',
+      fontSize: size,
+      fontWeight: 900,
+      letterSpacing: '-0.075em',
+      lineHeight: 1,
+      color: dark ? 'var(--color-fg-primary)' : 'var(--color-white)',
+    }}>
+      <span>is</span><span style={{ color: 'var(--logo-accent, var(--accent, #0A0A0A))', margin: '0 0.02em' }}>.</span><span>code</span>
+    </span>
+  );
 }
 
 // ── COUNTER (animated) ───────────────────────────────

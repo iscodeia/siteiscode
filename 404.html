@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Página não encontrada · is.code</title>
+  <script>
+    (function () {
+      var lang = localStorage.getItem('iscodeLang') || 'pt';
+      if (lang === 'en') {
+        document.documentElement.lang = 'en';
+        document.title = 'Page not found · is.code';
+        document.querySelector('.eyebrow').textContent = 'error 404';
+        document.querySelector('h1').textContent = 'this page does not exist.';
+        document.querySelector('main p:last-of-type').textContent = 'Return to the homepage and continue exploring is.code services.';
+        document.querySelector('.btn').textContent = 'go to homepage';
+      }
+    })();
+  </script>
   <link rel="icon" href="/assets/logo-dark.webp" type="image/webp">
   <link rel="stylesheet" href="/styles.css">
 </head>
