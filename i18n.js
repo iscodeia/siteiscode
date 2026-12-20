@@ -53,73 +53,156 @@
     'da landing page ao e-commerce com centenas de produtos — a is.code entrega do zero ao go-live, sem etapas faltando e sem terceirizar o que é crítico.': 'from landing pages to e-commerce stores with hundreds of products — is.code delivers from zero to go-live, with no missing steps and no outsourcing of what matters.',
     'conta o que está te travando hoje — gargalo de atendimento, site que não vende, carrinho abandonado. devolvemos um diagnóstico com 3 oportunidades concretas em 1 dia útil.': 'tell us what is holding you back today — customer support bottlenecks, a website that does not sell or abandoned carts. we return a diagnosis with 3 practical opportunities within 1 business day.',
     'a tecnologia que grandes empresas usam — agora ao alcance do seu negócio.': 'the technology used by large companies — now within reach of your business.',
-    '© 2026 is.code · itaporanga · sp · brasil': '© 2026 is.code · itaporanga · sp · brazil'
+    '© 2026 is.code · itaporanga · sp · brasil': '© 2026 is.code · itaporanga · sp · brazil',
+    'is.code / agência ia · e-commerce · sites': 'is.code / ai agency · e-commerce · websites',
+    'operando': 'operating',
+    'a is.code desenvolve sites institucionais, landing pages e e-commerces completos — com layout exclusivo, configuração do início ao fim e tecnologia escolhida de acordo com o que cada negócio realmente precisa.': 'is.code builds corporate websites, landing pages and complete e-commerce stores — with custom layouts, end-to-end setup and technology chosen for what each business actually needs.',
+    'entrega completa — do briefing ao go-live': 'complete delivery — from brief to go-live',
+    'cases': 'cases', 'erro 404': 'error 404'
   };
 
-  var saved = localStorage.getItem('iscodeLang');
-  var lang = saved || 'pt';
+  // Frases mais longas primeiro, regex compiladas uma única vez.
+  var phraseRules = Object.keys(translations)
+    .filter(function (key) { return key.length > 3; })
+    .sort(function (a, b) { return b.length - a.length; })
+    .map(function (key) {
+      var escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return {
+        re: new RegExp('(^|[^\\p{L}])(' + escaped + ')(?![\\p{L}])', 'giu'),
+        replacement: translations[key]
+      };
+    });
 
-  function applyLanguage(next) {
-    lang = next === 'en' ? 'en' : 'pt';
-    localStorage.setItem('iscodeLang', lang);
-    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
-    document.documentElement.setAttribute('data-language', lang);
-    translateDocument();
+  function readSavedLang() {
+    try { return localStorage.getItem('iscodeLang'); } catch (e) { return null; }
+  }
+  var lang = readSavedLang() === 'en' ? 'en' : 'pt';
+  var observer = null;
+  var translating = false;
+  var pendingRoots = [];
+  var scheduled = false;
+
+  function setText(node, value) {
+    node.__iscodeLastSet = value;
+    if (node.nodeValue !== value) node.nodeValue = value;
+  }
+
+  // Se o React trocou o texto (ex.: palavra digitando no hero), o texto
+  // atual vira o novo original em vez de restaurar um valor velho.
+  function refreshOriginal(node) {
+    if (!node.__iscodeOriginal) {
+      node.__iscodeOriginal = node.nodeValue;
+    } else if (node.nodeValue !== node.__iscodeLastSet &&
+               node.nodeValue !== node.__iscodeOriginal) {
+      node.__iscodeOriginal = node.nodeValue;
+    }
+  }
+
+  function translateNode(node) {
+    if (!node.parentElement || node.parentElement.closest('script,style,svg')) return;
+    refreshOriginal(node);
+    var original = node.__iscodeOriginal;
+    var normalized = original.replace(/\s+/g, ' ').trim();
+    if (!normalized) return;
+    var exact = translations[normalized.toLowerCase()];
+    if (exact) {
+      var m = original.match(/^(\s*)[\s\S]*?(\s*)$/);
+      setText(node, (m ? m[1] : '') + exact + (m ? m[2] : ''));
+      return;
+    }
+    var value = original;
+    for (var i = 0; i < phraseRules.length; i++) {
+      var rule = phraseRules[i];
+      rule.re.lastIndex = 0;
+      value = value.replace(rule.re, function (match, prefix) {
+        return prefix + rule.replacement;
+      });
+    }
+    setText(node, value);
+  }
+
+  function restoreNode(node) {
+    refreshOriginal(node);
+    if (node.__iscodeOriginal) setText(node, node.__iscodeOriginal);
+  }
+
+  function walk(root, fn) {
+    if (!root) return;
+    if (root.nodeType === 3) { fn(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(fn);
+  }
+
+  // Traduz sem disparar o próprio MutationObserver (era o loop que travava a página).
+  function withObserverPaused(fn) {
+    if (translating) { fn(); return; }
+    translating = true;
+    if (observer) observer.disconnect();
+    try { fn(); } finally {
+      translating = false;
+      if (observer && document.body) {
+        observer.observe(document.getElementById('root') || document.body, {
+          childList: true, subtree: true, characterData: true
+        });
+      }
+    }
   }
 
   function translateDocument() {
-    if (lang !== 'en') {
-      restoreDocument();
-      var ptTitle = document.querySelector('title');
-      if (ptTitle) ptTitle.textContent = 'is.code · ia, sites, e-commerce, SEO, GEO e AEO';
-      setMetaTranslations('pt');
-      return;
-    }
-    var enTitle = document.querySelector('title');
-    if (enTitle) enTitle.textContent = 'is.code · ai, websites, e-commerce, SEO, GEO and AEO';
-    setMetaTranslations('en');
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function (node) {
-      if (!node.parentElement || node.parentElement.closest('script,style,svg')) return;
-      if (!node.__iscodeOriginal) node.__iscodeOriginal = node.nodeValue;
-      var original = node.__iscodeOriginal.replace(/\s+/g, ' ').trim();
-      var replacement = translations[original.toLowerCase()];
-      if (replacement) {
-        node.nodeValue = node.nodeValue.replace(original, replacement);
-      } else {
-        var value = node.nodeValue;
-        Object.keys(translations).sort(function (a, b) { return b.length - a.length; }).forEach(function (key) {
-          var re = new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
-          value = value.replace(re, translations[key]);
-        });
-        node.nodeValue = value;
+    withObserverPaused(function () {
+      var title = document.querySelector('title');
+      if (title) {
+        title.textContent = lang === 'en'
+          ? 'is.code · ai, websites, e-commerce, SEO, GEO and AEO'
+          : 'is.code · ia, sites, e-commerce, SEO, GEO e AEO';
       }
+      setMetaTranslations(lang);
+      if (lang === 'en') walk(document.body, translateNode);
+      else walk(document.body, restoreNode);
     });
   }
 
-  function restoreDocument() {
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function (node) {
-      if (node.__iscodeOriginal) node.nodeValue = node.__iscodeOriginal;
-    });
+  function scheduleTranslate(root) {
+    if (root) pendingRoots.push(root);
+    if (scheduled) return;
+    scheduled = true;
+    // Agrupa as mudanças do React (ex.: palavra digitando no hero) numa passada só.
+    setTimeout(function () {
+      scheduled = false;
+      var roots = pendingRoots;
+      pendingRoots = [];
+      if (lang !== 'en') return;
+      withObserverPaused(function () {
+        roots.forEach(function (r) { walk(r, translateNode); });
+      });
+    }, 80);
+  }
+
+  function applyLanguage(next) {
+    lang = next === 'en' ? 'en' : 'pt';
+    try { localStorage.setItem('iscodeLang', lang); } catch (e) {}
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
+    document.documentElement.setAttribute('data-language', lang);
+    if (window.iscodeI18n) window.iscodeI18n.lang = lang;
+    translateDocument();
   }
 
   function setMetaTranslations(nextLang) {
     var en = nextLang === 'en';
-    var ogTitle = document.querySelector('meta[property="og:title"]');
-    var ogDescription = document.querySelector('meta[property="og:description"]');
-    var twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    var twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    var ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
-    if (ogTitle) ogTitle.content = en ? 'is.code · ai, websites, e-commerce, SEO, GEO and AEO' : 'is.code · ia, sites, e-commerce, SEO, GEO e AEO';
-    if (twitterTitle) twitterTitle.content = en ? 'is.code · ai, websites, e-commerce, SEO, GEO and AEO' : 'is.code · ia, sites, e-commerce, SEO, GEO e AEO';
-    if (ogDescription) ogDescription.content = en ? 'Websites, online stores, AI agents and search optimization.' : 'Sites, lojas virtuais, agentes de IA e otimização para Google e buscas com IA.';
-    if (twitterDescription) twitterDescription.content = en ? 'Websites, online stores, AI agents and search optimization.' : 'Sites, lojas virtuais, agentes de IA e otimização para Google e buscas com IA.';
-    if (ogImageAlt) ogImageAlt.content = en ? 'is.code - websites, e-commerce and artificial intelligence' : 'is.code - sites, e-commerce e inteligência artificial';
+    var pairs = [
+      ['meta[property="og:title"]', 'is.code · ai, websites, e-commerce, SEO, GEO and AEO', 'is.code · ia, sites, e-commerce, SEO, GEO e AEO'],
+      ['meta[name="twitter:title"]', 'is.code · ai, websites, e-commerce, SEO, GEO and AEO', 'is.code · ia, sites, e-commerce, SEO, GEO e AEO'],
+      ['meta[property="og:description"]', 'Websites, online stores, AI agents and search optimization.', 'Sites, lojas virtuais, agentes de IA e otimização para Google e buscas com IA.'],
+      ['meta[name="twitter:description"]', 'Websites, online stores, AI agents and search optimization.', 'Sites, lojas virtuais, agentes de IA e otimização para Google e buscas com IA.'],
+      ['meta[property="og:image:alt"]', 'is.code - websites, e-commerce and artificial intelligence', 'is.code - sites, e-commerce e inteligência artificial']
+    ];
+    pairs.forEach(function (pair) {
+      var el = document.querySelector(pair[0]);
+      if (el) el.content = en ? pair[1] : pair[2];
+    });
   }
 
   window.iscodeI18n = {
@@ -132,11 +215,20 @@
   document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
   document.documentElement.setAttribute('data-language', lang);
 
-  document.addEventListener('DOMContentLoaded', function () {
-    translateDocument();
-    var observer = new MutationObserver(function () { translateDocument(); });
-    observer.observe(document.getElementById('root') || document.body, {
-      childList: true, subtree: true, characterData: true
+  function init() {
+    observer = new MutationObserver(function (mutations) {
+      if (translating || lang !== 'en') return;
+      mutations.forEach(function (m) {
+        if (m.type === 'characterData') scheduleTranslate(m.target);
+        m.addedNodes.forEach(function (n) { scheduleTranslate(n); });
+      });
     });
-  });
+    translateDocument();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

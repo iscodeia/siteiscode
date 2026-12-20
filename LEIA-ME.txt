@@ -1,0 +1,43 @@
+is.code — site corrigido (20/12/2026)
+=====================================
+
+COMO SUBIR
+- Suba TODOS os arquivos desta pasta por cima dos atuais na hospedagem
+  (index.html, 404.html, styles.css, i18n.js, app.js, naila_1.webp,
+  marcelo_1.webp, mj_1.webp, robots.txt, sitemap.xml).
+- NÃO apague a pasta assets/ nem as imagens antigas do portfólio que já
+  estão no servidor (ateliebride.svg, pijamma 1.svg, lanna 1.svg,
+  performando.svg, imperator.svg) — elas não vieram nos arquivos enviados
+  e o site continua usando.
+- A pasta src/ é só o código-fonte (.jsx) para edição futura; não precisa
+  subir. Atenção: o site carrega o app.js compilado. Editar um .jsx sozinho
+  NÃO muda o site — precisa recompilar para gerar um app.js novo.
+
+O QUE ESTAVA QUEBRADO
+1. index.html chamava loader.jsx, que não estava nos arquivos, e o app.jsx
+   usava <SiteLoader> — sem esse componente o React quebrava e a tela ficava
+   em branco. Loader removido.
+2. i18n.js: o MutationObserver ouvia as próprias traduções e chamava a
+   tradução de novo, em loop, revarrendo a página inteira a cada mudança
+   (inclusive a cada letra da palavra digitando no hero). Era a trava/lentidão
+   ao trocar para inglês. Corrigido: observer pausa durante a tradução e só
+   traduz o trecho que mudou.
+3. React de desenvolvimento + Babel compilando os .jsx no navegador a cada
+   visita. Agora: React de produção e app.js já compilado e minificado
+   (113 KB), scripts com defer, fontes via <link> em vez de @import no CSS.
+4. naila_1.svg (2,6 MB), marcelo_1.svg (1,8 MB) e mj_1.svg (1,6 MB) eram PNG
+   gigante embutido dentro de SVG. Viraram .webp de 111 KB, 109 KB e 192 KB.
+   O portfólio apontava para "naila 1.svg"/"marcelo 1.svg" (com espaço),
+   nomes diferentes dos arquivos enviados — corrigido para os .webp.
+5. 404.html: o script de tradução rodava no <head> procurando elementos que
+   ainda não existiam e quebrava em inglês. Corrigido.
+
+OBSERVAÇÕES
+- mj_1.webp foi otimizado e está na pasta, mas NÃO está ligado no portfólio:
+  não havia card da MJ no portfolio.jsx nem URL do site. Para entrar, falta
+  confirmar nome do cliente, serviço e link.
+- As outras imagens do portfólio que ficaram no servidor provavelmente têm o
+  mesmo problema dos .svg gigantes. Enviando esses arquivos, dá para otimizar
+  igual.
+- Testado localmente: página renderiza, troca PT/EN/PT sem travar e a palavra
+  do hero continua digitando traduzida.

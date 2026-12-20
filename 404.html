@@ -5,21 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Página não encontrada · is.code</title>
-  <script>
-    (function () {
-      var lang = localStorage.getItem('iscodeLang') || 'pt';
-      if (lang === 'en') {
-        document.documentElement.lang = 'en';
-        document.title = 'Page not found · is.code';
-        document.querySelector('.eyebrow').textContent = 'error 404';
-        document.querySelector('h1').textContent = 'this page does not exist.';
-        document.querySelector('main p:last-of-type').textContent = 'Return to the homepage and continue exploring is.code services.';
-        document.querySelector('.btn').textContent = 'go to homepage';
-      }
-    })();
-  </script>
   <link rel="icon" href="/assets/logo-dark.webp" type="image/webp">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700;9..40,900&family=DM+Mono:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=20261220">
 </head>
 <body>
   <main class="shell" style="min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px">
@@ -28,5 +18,22 @@
     <p>volte para a página inicial e continue navegando pelos serviços da is.code.</p>
     <a class="btn" href="/">ir para o início</a>
   </main>
+  <script>
+    (function () {
+      var lang = 'pt';
+      try { lang = localStorage.getItem('iscodeLang') || 'pt'; } catch (e) {}
+      if (lang !== 'en') return;
+      document.documentElement.lang = 'en';
+      document.title = 'Page not found · is.code';
+      var eyebrow = document.querySelector('.eyebrow');
+      var h1 = document.querySelector('h1');
+      var p = document.querySelector('main p:last-of-type');
+      var btn = document.querySelector('.btn');
+      if (eyebrow) eyebrow.textContent = 'error 404';
+      if (h1) h1.textContent = 'this page does not exist.';
+      if (p) p.textContent = 'Return to the homepage and continue exploring is.code services.';
+      if (btn) btn.textContent = 'go to homepage';
+    })();
+  </script>
 </body>
 </html>
