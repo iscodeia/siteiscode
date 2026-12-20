@@ -68,7 +68,7 @@ function Button({ children, variant = 'primary', size = 'md', as = 'button', hre
     );
   }
   return (
-    <button onClick={onClick}
+    <button type="button" onClick={onClick}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => { setHov(false); setPress(false); }}
       onMouseDown={() => setPress(true)} onMouseUp={() => setPress(false)}
       style={base}>{inner}</button>

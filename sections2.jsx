@@ -196,7 +196,7 @@ function FounderPortrait() {
         background: '#0A0A0A',
         boxShadow: 'var(--shadow-lg)',
       }}>
-        <img src="/founder.png" alt="fundador da is.code" style={{
+        <img src="/assets/founder.webp" alt="Gustavo, fundador da is.code, em frente a fundo neutro" style={{
           width: '100%', height: '100%', objectFit: 'cover',
           objectPosition: 'center top',
           filter: 'grayscale(8%) contrast(1.02)',
@@ -235,7 +235,7 @@ function FounderPortrait() {
 
       <div style={{
         position: 'absolute', top: 28, right: -16,
-        background: 'var(--color-white)', border: '1px solid var(--color-border)',
+        background: 'var(--color-bg-paper)', border: '1px solid var(--color-border)',
         padding: '8px 14px', borderRadius: 'var(--radius-full)',
         fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.06em',
         boxShadow: 'var(--shadow-sm)',
@@ -283,7 +283,7 @@ function Insights() {
               sobre ia, vendas e produto<span style={{ color: 'var(--accent)' }}>.</span>
             </h2>
           </div>
-          <Button variant="outline" size="md" href="#" iconRight={Icon.arrowUpRight(14)}>todos os artigos</Button>
+          <Pill variant="mono">conteúdo em breve</Pill>
         </div>
 
         <div style={{
@@ -304,11 +304,11 @@ function Insights() {
 function PostCard({ date, cat, title, excerpt, read, idx }) {
   const [hov, setHov] = useStateS2(false);
   return (
-    <a href="#" onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+    <article onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       style={{
         display: 'flex', flexDirection: 'column',
         border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)',
-        overflow: 'hidden', background: 'var(--color-white)',
+        overflow: 'hidden', background: 'var(--color-bg-paper)',
         transition: 'transform 220ms, box-shadow 220ms, border-color 220ms',
         transform: hov ? 'translateY(-4px)' : 'none',
         boxShadow: hov ? 'var(--shadow-md)' : 'var(--shadow-xs)',
@@ -339,9 +339,9 @@ function PostCard({ date, cat, title, excerpt, read, idx }) {
           fontSize: 13, fontWeight: 500, color: 'var(--color-fg-primary)',
           transform: hov ? 'translateX(4px)' : 'none',
           transition: 'transform 200ms', paddingTop: 12,
-        }}><span>ler artigo</span>{Icon.arrowUpRight(13)}</span>
+        }}><span>conteúdo em breve</span>{Icon.arrowUpRight(13)}</span>
       </div>
-    </a>
+    </article>
   );
 }
 
@@ -380,7 +380,7 @@ function PostCover({ idx }) {
   return (
     <svg viewBox="0 0 320 200" style={{ width: '100%', height: '100%' }} aria-hidden>
       <text x="160" y="120" fontFamily="DM Sans" fontWeight="900" fontSize="80"
-        fill="rgba(255,255,255,0.06)" textAnchor="middle" letterSpacing="-4">+38%</text>
+        fill="rgba(255,255,255,0.06)" textAnchor="middle" letterSpacing="-4">web</text>
       <g stroke="rgba(255,255,255,0.45)" fill="none" strokeWidth="1.5">
         <path d="M20 170 L80 140 L130 150 L180 100 L240 80 L300 40"/>
         <circle cx="300" cy="40" r="4" fill="rgba(255,255,255,0.85)"/>
@@ -392,8 +392,6 @@ function PostCover({ idx }) {
 
 // ════════════════════════════════════════════════════════════════════
 // SEO · GEO · AEO
-// Colar no sections2.jsx antes do bloco FAQ.
-// Depois adicionar SeoGeoAeo no Object.assign(window, { ... }) final.
 // ════════════════════════════════════════════════════════════════════
 const SEARCH_AI = [
   {
@@ -442,7 +440,7 @@ function SeoGeoAeo() {
           {SEARCH_AI.map((item) => (
             <article key={item.tag} style={{
               border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)',
-              background: 'var(--color-white)', padding: 'clamp(24px, 3vw, 36px)',
+              background: 'var(--color-bg-paper)', padding: 'clamp(24px, 3vw, 36px)',
               display: 'flex', flexDirection: 'column', minHeight: 340,
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28 }}>
@@ -510,7 +508,7 @@ const FAQ = [
 function Faq() {
   const [open, setOpen] = useStateS2(0);
   return (
-    <section className="section divider-top">
+    <section id="faq" className="section divider-top">
       <div className="shell faq-grid" style={{
         display: 'grid', gridTemplateColumns: 'minmax(0, 0.8fr) minmax(0, 1.4fr)',
         gap: 64,
@@ -532,7 +530,7 @@ function Faq() {
                 borderBottom: i === FAQ.length - 1 ? '1px solid var(--color-border)' : 'none',
                 padding: '20px 4px',
               }}>
-              <summary style={{
+              <summary aria-expanded={open === i} style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 gap: 16, cursor: 'pointer', listStyle: 'none',
                 fontSize: 'clamp(18px, 1.6vw, 22px)', fontWeight: 500,
@@ -677,7 +675,7 @@ function Footer() {
           <FooterCol title="contato" items={[
             { l: 'whatsapp', h: 'https://wa.me/5515996823970?text=is.code' },
             { l: 'contato@iscode.com.br', h: 'mailto:contato@iscode.com.br' },
-            { l: 'instagram', h: 'https://www.instagram.com/is.codes.ai/' },
+            { l: 'instagram', h: 'https://www.instagram.com/iscode.ag/' },
             { l: 'facebook', h: 'https://www.facebook.com/profile.php?id=61565781597618' },
           ]} />
         </div>
@@ -691,7 +689,7 @@ function Footer() {
             © 2026 is.code · itaporanga · sp · brasil
           </span>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <a href="https://www.instagram.com/is.codes.ai/" target="_blank" rel="noopener" aria-label="instagram"
+            <a href="https://www.instagram.com/iscode.ag/" target="_blank" rel="noopener" aria-label="instagram"
               style={{ width: 34, height: 34, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.18)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
               {Icon.instagram(14)}
             </a>

@@ -18,6 +18,7 @@ function ThemeToggle() {
   return (
     <button
       onClick={() => setDark(d => !d)}
+      aria-pressed={dark}
       title={dark ? 'Modo claro' : 'Modo escuro'}
       style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -94,7 +95,9 @@ function TopNav() {
             iconRight={Icon.arrowUpRight(14)}>agendar conversa</Button>
         </div>
 
-        <button className="nav-mobile" onClick={() => setMobileOpen(v => !v)} style={{
+        <button className="nav-mobile" onClick={() => setMobileOpen(v => !v)}
+          aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
+          aria-expanded={mobileOpen} aria-controls="mobile-navigation" style={{
           display: 'none', padding: 8, border: '1px solid var(--color-border)', borderRadius: 'var(--radius-full)',
         }}>
           {mobileOpen ? Icon.close(18) : Icon.menu(18)}
@@ -102,7 +105,7 @@ function TopNav() {
         <div className="nav-mobile" style={{ display: 'none' }}><ThemeToggle /></div>
       </div>
       {mobileOpen && (
-        <div className="nav-mobile" style={{
+        <div id="mobile-navigation" className="nav-mobile" style={{
           display: 'none', padding: '12px var(--page-gutter) 24px',
           background: 'var(--color-bg)', borderTop: '1px solid var(--color-border)',
           flexDirection: 'column', gap: 16,
@@ -278,7 +281,7 @@ function ChatPreview() {
   ];
   return (
     <div style={{
-      background: 'var(--color-white)', border: '1px solid var(--color-border)',
+      background: 'var(--color-bg-paper)', border: '1px solid var(--color-border)',
       borderRadius: 'var(--radius-2xl)', padding: 18, boxShadow: 'var(--shadow-lg)',
       display: 'flex', flexDirection: 'column', gap: 10, position: 'relative',
     }}>
@@ -319,7 +322,7 @@ function ChatPreview() {
       }}>
         <Stat small label="resposta" value="2s" />
         <Stat small label="taxa atend." value="100%" />
-        <Stat small label="conversão" value="+38%" />
+        <Stat small label="projeto" value="sob medida" />
       </div>
     </div>
   );
@@ -453,7 +456,7 @@ function Services() {
         <div style={{
           display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)',
           border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)',
-          overflow: 'hidden', background: 'var(--color-white)',
+          overflow: 'hidden', background: 'var(--color-bg-paper)',
         }} className="services-grid">
           {SERVICES.map((s, i) => (
             <ServiceCard key={s.num} {...s} idx={i} />
@@ -479,7 +482,7 @@ function ServiceCard({ num, icon, tag, title, desc, bullets, idx }) {
         borderRight: idx % 2 === 0 ? '1px solid var(--color-border)' : 'none',
         borderBottom: idx < 2 ? '1px solid var(--color-border)' : 'none',
         position: 'relative', overflow: 'hidden',
-        background: hov ? 'var(--color-bg-secondary)' : 'var(--color-white)',
+        background: hov ? 'var(--color-bg-secondary)' : 'var(--color-bg-paper)',
         transition: 'background 240ms ease-out',
         minHeight: 360,
         display: 'flex', flexDirection: 'column',
@@ -565,9 +568,9 @@ function AiSpotlight() {
               paddingTop: 24,
             }}>
               {[
-                { v: '0.9s', l: 'tempo de carregamento médio' },
-                { v: '+38%', l: 'taxa de conversão pós-redesign' },
-                { v: '100',  l: 'pontuação google pagespeed' },
+                { v: 'sob medida', l: 'layout exclusivo ao projeto' },
+                { v: 'do zero', l: 'da estratégia ao go-live' },
+                { v: 'web',  l: 'performance e responsividade' },
               ].map((m, i) => (
                 <div key={i} style={{
                   paddingLeft: i === 0 ? 0 : 20,
@@ -651,7 +654,7 @@ function BrowserPreview() {
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ADE80' }} />
             checkout em 1 clique · pix · cartão · boleto
           </span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, opacity: 0.7 }}>0.9s · 100 / pagespeed</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, opacity: 0.7 }}>otimizado · responsivo</span>
         </div>
       </div>
     </div>

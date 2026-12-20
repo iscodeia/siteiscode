@@ -13,7 +13,7 @@ const PROJECTS = [
   {
     num:'01', client:'Ateliê Bride',
     tag:'e-commerce', service:'loja virtual + checkout otimizado',
-    resultNum:'+142%', resultLabel:'receita em 60 dias',
+    resultNum:'loja', resultLabel:'projeto completo',
     year:'2026', bg:'#0D1208', accent:'#ffd56bff', mockup:'ecommerce',
     img: './ateliebride.svg', // ← cole aqui a URL do print do site
     url: 'https://ateliebride.com/', // ← URL do site para abrir ao clicar
@@ -21,7 +21,7 @@ const PROJECTS = [
   {
     num:'02', client:'Naila Fonseca Acessórios',
     tag:'e-commerce', service:'loja virtual',
-    resultNum:'100%', resultLabel:'agendamentos automatizados',
+    resultNum:'ia', resultLabel:'atendimento automatizado',
     year:'2025', bg:'#080C18', accent:'#a64545ff', mockup:'clinic',
     img: './naila 1.svg',
     url: 'https://nailafonseca.com.br/',
@@ -29,7 +29,7 @@ const PROJECTS = [
   {
     num:'03', client:'Pijamma',
     tag:'e-commerce', service:'loja virtual + checkout otimizado',
-    resultNum:'+38%', resultLabel:'taxa de conversão',
+    resultNum:'loja', resultLabel:'checkout otimizado',
     year:'2025', bg:'#150A06', accent:'#eea1d3ff', mockup:'fashion',
     img: './pijamma 1.svg',
     url: 'https://www.pijamma.com.br/',
@@ -37,7 +37,7 @@ const PROJECTS = [
   {
     num:'04', client:'Lanna Soto Meraki',
     tag:'site + seo', service:'site institucional + seo técnico',
-    resultNum:'3×', resultLabel:'leads qualificados / mês',
+    resultNum:'site', resultLabel:'institucional + seo',
     year:'2025', bg:'#07101A', accent:'#baa888ff', mockup:'construction',
     img: './lanna 1.svg',
     url: 'https://merakilannasoto.com.br/',
@@ -45,16 +45,16 @@ const PROJECTS = [
   {
     num:'05', client:'Performando',
     tag:'site + seo', service:'site institucional + seo técnico',
-    resultNum:'0.9s', resultLabel:'carregamento · pagespeed 100',
+    resultNum:'web', resultLabel:'performance responsiva',
     year:'2026', bg:'#071410', accent:'#2231b6ff', mockup:'petshop',
     img: './performando.svg',
     url: 'https://performandodigital.com.br/',
   },
-  // ── CASES FICTÍCIOS (placeholder até substituir por clientes reais) ──
+  // ── CASOS ADICIONAIS ─────────────────────────────────────────────
   {
     num:'06', client:'Marcelo Escritor',
     tag:'site + seo', service:'site institucional + seo técnico',
-    resultNum:'+210%', resultLabel:'matrículas online',
+    resultNum:'site', resultLabel:'institucional + seo',
     year:'2026', bg:'#1A0808', accent:'#7e6164ff', mockup:'ecommerce',
     img: './marcelo 1.svg',
     url: 'https://www.marceloaugustoescritor.com.br/',
@@ -62,24 +62,24 @@ const PROJECTS = [
   {
     num:'07', client:'Imperator Mens Wear',
     tag:'e-commerce', service:'loja virtual + checkout otimizado',
-    resultNum:'+85%', resultLabel:'taxa de conversão',
+    resultNum:'loja', resultLabel:'checkout otimizado',
     year:'2025', bg:'#000000ff', accent:'#8B7FFF', mockup:'construction',
     img: './imperator.svg',
     url: 'https://imperatormenswear.com.au/',
   },{
     num:'08', client:'Incentive de Verdade',
     tag:'site + seo', service:'site institucional',
-    resultNum:'+30%', resultLabel:'taxa de conversão',
+    resultNum:'site', resultLabel:'institucional moderno',
     year:'2025', bg:'#080818', accent:'#ff2222ff', mockup:'construction',
-    img: './incentivedeverdade.png',
+    img: './assets/incentivedeverdade.webp',
     url: 'https://incentivedeverdade.com.br',
   },
  {
     num:'09', client:'Angela Barros Ateliê',
     tag:'e-commerce', service:'e-commerce + checkout otimizado',
-    resultNum:'+85%', resultLabel:'taxa de conversão',
+    resultNum:'loja', resultLabel:'e-commerce completo',
     year:'2025', bg:'#080818', accent:'#cf9936ff', mockup:'construction',
-    img: './angelabarrosatelie.png',
+    img: './assets/angelabarrosatelie.webp',
     url: 'https://angelabarrosatelie.com.br/',
   },
 ];
@@ -137,7 +137,7 @@ function ParticleBg() {
 }
 
 // ── MOCKUPS ───────────────────────────────────────────────────────
-function Mockup({type,accent:C='#C8FF6B'}) {
+function Mockup({type, accent:C='#C8FF6B', idPrefix='mockup'}) {
   if (type==='ecommerce') return (
     <svg viewBox="0 0 380 480" style={{width:'100%',height:'100%',display:'block'}} aria-hidden>
       <rect width="380" height="480" rx="14" fill="#0F0F0F"/>
@@ -171,7 +171,7 @@ function Mockup({type,accent:C='#C8FF6B'}) {
       <text x="306" y="437" textAnchor="middle" fontFamily="DM Mono" fontSize="9" fill="#555">boleto</text>
       <rect x="290" y="58" width="78" height="20" rx="10" fill="#1a1a1a"/>
       <circle cx="303" cy="68" r="4" fill={C} opacity="0.8"/>
-      <text x="320" y="72" fontFamily="DM Mono" fontSize="9" fill="#888">0.9s · 100</text>
+      <text x="320" y="72" fontFamily="DM Mono" fontSize="9" fill="#888">otimizado · responsivo</text>
     </svg>
   );
   if (type==='clinic') return (
@@ -205,8 +205,8 @@ function Mockup({type,accent:C='#C8FF6B'}) {
   );
   if (type==='fashion') return (
     <svg viewBox="0 0 380 480" style={{width:'100%',height:'100%',display:'block'}} aria-hidden>
-      <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1A0C06"/><stop offset="100%" stopColor="#0A0603"/></linearGradient></defs>
-      <rect width="380" height="480" rx="14" fill="url(#fg)"/>
+      <defs><linearGradient id={`${idPrefix}-fg`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1A0C06"/><stop offset="100%" stopColor="#0A0603"/></linearGradient></defs>
+      <rect width="380" height="480" rx="14" fill={`url(#${idPrefix}-fg)`}/>
       <rect x="0" y="0" width="380" height="260" rx="14" fill="#140A04"/>
       <rect x="0" y="246" width="380" height="14" fill="#140A04"/>
       <ellipse cx="190" cy="130" rx="80" ry="100" fill={C} opacity="0.06"/>
@@ -236,8 +236,8 @@ function Mockup({type,accent:C='#C8FF6B'}) {
   );
   if (type==='construction') return (
     <svg viewBox="0 0 380 480" style={{width:'100%',height:'100%',display:'block'}} aria-hidden>
-      <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#071018"/><stop offset="100%" stopColor="#030810"/></linearGradient></defs>
-      <rect width="380" height="480" rx="14" fill="url(#cg)"/>
+      <defs><linearGradient id={`${idPrefix}-cg`} x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#071018"/><stop offset="100%" stopColor="#030810"/></linearGradient></defs>
+      <rect width="380" height="480" rx="14" fill={`url(#${idPrefix}-cg)`}/>
       {[0,1,2,3,4].map(i=><line key={i} x1={i*96} y1="0" x2={i*96} y2="480" stroke="rgba(255,255,255,0.02)" strokeWidth="1"/>)}
       <rect x="0" y="0" width="380" height="170" rx="14" fill="#0A1520"/>
       <rect x="0" y="156" width="380" height="14" fill="#0A1520"/>
@@ -266,8 +266,8 @@ function Mockup({type,accent:C='#C8FF6B'}) {
   );
   return (
     <svg viewBox="0 0 380 480" style={{width:'100%',height:'100%',display:'block'}} aria-hidden>
-      <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#071410"/><stop offset="100%" stopColor="#040C08"/></linearGradient></defs>
-      <rect width="380" height="480" rx="14" fill="url(#pg)"/>
+      <defs><linearGradient id={`${idPrefix}-pg`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#071410"/><stop offset="100%" stopColor="#040C08"/></linearGradient></defs>
+      <rect width="380" height="480" rx="14" fill={`url(#${idPrefix}-pg)`}/>
       <rect x="0" y="0" width="380" height="60" rx="14" fill="#0B1A10"/>
       <rect x="0" y="46" width="380" height="14" fill="#0B1A10"/>
       <circle cx="30" cy="30" r="16" fill={C} opacity="0.15"/>
@@ -288,7 +288,7 @@ function Mockup({type,accent:C='#C8FF6B'}) {
       <rect x="14" y="378" width="352" height="48" rx="10" fill="#0B1A10"/>
       <circle cx="34" cy="402" r="10" fill={C} opacity="0.2"/>
       <circle cx="34" cy="402" r="5" fill={C} opacity="0.8"/>
-      <text x="52" y="397" fontFamily="DM Mono" fontSize="9" fill={C}>0.9s de carregamento</text>
+      <text x="52" y="397" fontFamily="DM Mono" fontSize="9" fill={C}>projeto responsivo</text>
       <text x="52" y="413" fontFamily="DM Mono" fontSize="9" fill="rgba(255,255,255,0.35)">pagespeed 100 · site is.code</text>
       <rect x="14" y="438" width="352" height="30" rx="10" fill="#0D2018"/>
       <circle cx="30" cy="453" r="8" fill={C} opacity="0.25"/>
@@ -436,7 +436,7 @@ function PfCard({p,i}) {
         </div>
       ) : (
         <div className="pf-mockup-wrap">
-          <div className="pf-mockup-inner"><Mockup type={p.mockup} accent={p.accent}/></div>
+          <div className="pf-mockup-inner"><Mockup type={p.mockup} accent={p.accent} idPrefix={`mockup-${p.num}`}/></div>
           <div aria-hidden style={{
             position:'absolute',bottom:0,left:0,right:0,height:56,
             background:`linear-gradient(to top,${p.bg},transparent)`,
